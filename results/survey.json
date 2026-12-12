@@ -1,0 +1,119 @@
+[
+ {
+  "server": "@modelcontextprotocol/server-filesystem",
+  "versions": 10,
+  "tools": 16,
+  "flagged": 0,
+  "updates": 9,
+  "changedTools": 4,
+  "blockedAsDangerous": 0
+ },
+ {
+  "server": "@modelcontextprotocol/server-memory",
+  "versions": 10,
+  "tools": 9,
+  "flagged": 0,
+  "updates": 9,
+  "changedTools": 5,
+  "blockedAsDangerous": 0
+ },
+ {
+  "server": "@modelcontextprotocol/server-everything",
+  "versions": 10,
+  "tools": 16,
+  "flagged": 0,
+  "updates": 9,
+  "changedTools": 3,
+  "blockedAsDangerous": 0
+ },
+ {
+  "server": "@modelcontextprotocol/server-sequential-thinking",
+  "versions": 10,
+  "tools": 1,
+  "flagged": 0,
+  "updates": 9,
+  "changedTools": 7,
+  "blockedAsDangerous": 1
+ },
+ {
+  "server": "@playwright/mcp",
+  "versions": 10,
+  "tools": 25,
+  "flagged": 0,
+  "updates": 9,
+  "changedTools": 8,
+  "blockedAsDangerous": 0
+ },
+ {
+  "server": "@upstash/context7-mcp",
+  "versions": 10,
+  "tools": 2,
+  "flagged": 0,
+  "updates": 9,
+  "changedTools": 1,
+  "blockedAsDangerous": 0
+ },
+ {
+  "server": "firecrawl-mcp",
+  "versions": 10,
+  "tools": 39,
+  "flagged": 0,
+  "updates": 9,
+  "changedTools": 8,
+  "blockedAsDangerous": 0
+ },
+ {
+  "server": "@notionhq/notion-mcp-server",
+  "versions": 10,
+  "tools": 24,
+  "flagged": 0,
+  "updates": 9,
+  "changedTools": 1,
+  "blockedAsDangerous": 0
+ },
+ {
+  "server": "tavily-mcp",
+  "versions": 10,
+  "tools": 5,
+  "flagged": 0,
+  "updates": 9,
+  "changedTools": 5,
+  "blockedAsDangerous": 0
+ },
+ {
+  "server": "exa-mcp-server",
+  "versions": 10,
+  "tools": 3,
+  "flagged": 0,
+  "updates": 9,
+  "changedTools": 7,
+  "blockedAsDangerous": 0
+ },
+ {
+  "server": "chrome-devtools-mcp",
+  "versions": 9,
+  "tools": 37,
+  "flagged": 0,
+  "updates": 8,
+  "changedTools": 7,
+  "blockedAsDangerous": 0
+ },
+ {
+  "server": "@supabase/mcp-server-supabase",
+  "versions": 10,
+  "tools": 37,
+  "flagged": 0,
+  "updates": 9,
+  "changedTools": 6,
+  "blockedAsDangerous": 0
+ },
+ {
+  "server": "@sentry/mcp-server",
+  "versions": 10,
+  "tools": 79,
+  "flagged": 0,
+  "updates": 9,
+  "changedTools": 2,
+  "blockedAsDangerous": 0
+ }
+]

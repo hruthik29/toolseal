@@ -54,6 +54,20 @@ treated the same way, and the server never sees the call.
 | **Review** | A new tool, a rewritten description, new or changed inputs |
 | **Note** | A tool or input that was removed |
 
+## What real servers look like
+
+I ran the last 10 versions of 13 popular MCP servers (129 versions, up to 11 December 2026), in a
+container with no real keys.
+
+| Question | Result |
+|---|---|
+| How often do updates change a tool you already approved, or add or remove one? | **64 of 116 updates** |
+| How often do the phrase rules raise a false alarm? | **0 of 293 tools** |
+| How many updates did it rank as dangerous? | 1, where a tool stopped claiming to be read-only |
+
+So tools change under you all the time, nearly always harmlessly. Each server is in
+[`results/survey.json`](results/survey.json), and [`bench/survey.mjs`](bench/survey.mjs) runs it.
+
 ## Design choices
 
 - **The lock holds full definitions, not hashes.** Changes show up as a readable diff in review.
@@ -69,8 +83,7 @@ treated the same way, and the server never sees the call.
 - It checks what a tool says, not what its code does. Pin the server's version as well.
 - It does not inspect tool results, prompts or resources, which can also carry instructions.
 - It supports servers that run as a local command (stdio), not remote HTTP servers.
-- It has been tested against purpose-built servers. I have not yet measured how often the phrase
-  rules raise false alarms on popular ones.
+- The survey covers well-known servers. It shows few false alarms, not how many attacks get caught.
 
 ## Development
 
