@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: toolseal
+    runtime: static
+    buildCommand: npm ci && npm run site
+    staticPublishPath: site

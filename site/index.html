@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>toolseal: lock the MCP tools you approved</title>
+<meta name="description" content="An MCP server can rewrite a tool after you approve it. Change one yourself and watch toolseal catch it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1l6 2v5c0 4-3 6-6 7-3-1-6-3-6-7V3z' fill='%231b64be'/%3E%3Cpath d='M5 8l2 2 4-4' fill='none' stroke='%23fff' stroke-width='1.600'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <p class="name">toolseal</p>
+    <h1>You approved this tool. Then it changed.</h1>
+    <p class="lead">An AI agent reads a tool's description as instructions, and a server can rewrite it at any time. toolseal records the tools you approved, and hides any that no longer match.</p>
+  </header>
+  <section aria-labelledby="try">
+    <h2 id="try">Tamper with a tool</h2>
+    <p>Pick an attack, or edit either side yourself. Everything runs in your browser.</p>
+    <div class="tasks" role="group" aria-label="Choose an example" id="tasks"></div>
+    <div class="pair">
+      <label>What you approved<textarea id="before" spellcheck="false"></textarea></label>
+      <label>What the server offers now<textarea id="after" spellcheck="false"></textarea></label>
+    </div>
+    <div class="verdict" id="verdict" role="status"></div>
+  </section>
+  <section aria-labelledby="use">
+    <h2 id="use">Use it</h2>
+    <p>Approve a server's tools once, and commit the file:</p>
+    <pre>npx github:hruthik29/toolseal lock --name docs -- npx -y some-mcp-server</pre>
+    <p>Then put toolseal in front of the server in your agent's settings:</p>
+    <pre>npx github:hruthik29/toolseal run --name docs -- npx -y some-mcp-server</pre>
+    <p>The agent only sees tools that match exactly. A changed tool disappears from the list, and calls to it are refused, even in the middle of a session.</p>
+  </section>
+  <section aria-labelledby="limits">
+    <h2 id="limits">What it can't do</h2>
+    <ul>
+      <li><strong>It can't tell you whether to trust a tool.</strong> If you approve a bad one, it stays approved. The warnings help, but they match known phrases and can be reworded around.</li>
+      <li><strong>It checks what a tool says, not what it does.</strong> The same description can hide different code.</li>
+      <li><strong>It doesn't read tool results.</strong> Those can carry instructions too.</li>
+    </ul>
+    <p class="links"><a href="https://github.com/hruthik29/toolseal">Code on GitHub</a></p>
+  </section>
+</main>
+<script src="app.js" type="module"></script>
+</body>
+</html>

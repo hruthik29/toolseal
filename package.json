@@ -1,0 +1,19 @@
+{
+  "name": "toolseal",
+  "version": "0.1.0",
+  "description": "Locks the MCP tools you approved, and blocks any that change afterwards",
+  "type": "module",
+  "author": "Hruthik Narayan Sarva",
+  "repository": "github:hruthik29/toolseal",
+  "engines": { "node": ">=22" },
+  "bin": { "toolseal": "dist/cli.js" },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "site": "npm run build && node -e \"const f=require('fs');f.mkdirSync('site/engine',{recursive:true});for(const n of ['tools','scan','compare'])f.copyFileSync(`dist/${n}.js`,`site/engine/${n}.js`)\"",
+    "check": "tsc --noEmit",
+    "test": "npm run build && node --test test/*.test.ts"
+  },
+  "devDependencies": { "@types/node": "^24.0.0", "typescript": "^5.9.0" }
+}
