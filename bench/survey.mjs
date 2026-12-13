@@ -1,4 +1,4 @@
-// What do real MCP servers look like to toolseal? Reads the last 10 versions of 13 popular servers.
+// What do real MCP servers look like to this tool? Reads the last 10 versions of 13 popular servers.
 // This runs other people's code, so run it in a container (after `npm run build`):
 //   docker run --rm --cap-drop ALL --user 1000:1000 -e HOME=/tmp -v "$PWD:/app:ro" node:24-slim node /app/bench/survey.mjs
 import { execFile } from "node:child_process";

@@ -50,7 +50,7 @@ export async function listTools(command: string[], timeout = 60_000): Promise<To
     await ask("initialize", {
       protocolVersion: PROTOCOL,
       capabilities: {},
-      clientInfo: { name: "toolseal", version: "0.1.0" },
+      clientInfo: { name: "mcp-tool-lock", version: "0.1.0" },
     });
     send({ method: "notifications/initialized" });
     const tools: Tool[] = [];

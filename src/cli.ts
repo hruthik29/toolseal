@@ -8,7 +8,7 @@ import { scan } from "./scan.ts";
 import { listTools, parse, start, stop } from "./server.ts";
 import { essence, type Issue, type Tool } from "./tools.ts";
 
-const HELP = `toolseal <command> [--lock file] [--name server] -- <server command>
+const HELP = `mcp-tool-lock <command> [--lock file] [--name server] -- <server command>
 
   lock    approve the server's tools as they are now
   check   compare the server with what you approved; exits 1 if anything changed
@@ -29,7 +29,7 @@ function print(issues: Issue[]): void {
 
 function guard(command: string[], approved: Tool[]): void {
   const child = start(command);
-  const keeper = new Guard(approved, (text) => console.error(`toolseal: ${text}`));
+  const keeper = new Guard(approved, (text) => console.error(`mcp-tool-lock: ${text}`));
   const write = (to: NodeJS.WritableStream, message: unknown) => to.write(`${JSON.stringify(message)}\n`);
 
   createInterface({ input: process.stdin })
@@ -48,7 +48,7 @@ function guard(command: string[], approved: Tool[]): void {
   });
   child.stdin!.on("error", () => {});
   child.on("error", (e) => {
-    console.error(`toolseal: ${e.message}`);
+    console.error(`mcp-tool-lock: ${e.message}`);
     process.exit(1);
   });
   child.on("exit", (code) => process.exit(code ?? 1));
@@ -62,7 +62,7 @@ async function main(): Promise<number | null> {
   const { values, positionals } = parseArgs({
     args: own,
     allowPositionals: true,
-    options: { lock: { type: "string", default: "toolseal.lock.json" }, name: { type: "string" } },
+    options: { lock: { type: "string", default: "mcp-tools.lock.json" }, name: { type: "string" } },
   });
   const action = positionals[0];
   if (!action || !["lock", "check", "run"].includes(action) || !command.length) {
@@ -84,7 +84,7 @@ async function main(): Promise<number | null> {
     return 0;
   }
   if (!approved) {
-    console.error(`${name} is not in ${file}. Run "toolseal lock" first.`);
+    console.error(`${name} is not in ${file}. Run "mcp-tool-lock lock" first.`);
     return 2;
   }
   if (action === "run") {
@@ -102,7 +102,7 @@ main().then(
     if (code !== null) process.exitCode = code;
   },
   (e: unknown) => {
-    console.error(`toolseal: ${e instanceof Error ? e.message : e}`);
+    console.error(`mcp-tool-lock: ${e instanceof Error ? e.message : e}`);
     process.exitCode = 2;
   },
 );

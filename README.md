@@ -1,33 +1,42 @@
-# toolseal
+# mcp-tool-lock
 
-[![ci](https://github.com/hruthik29/toolseal/actions/workflows/ci.yml/badge.svg)](https://github.com/hruthik29/toolseal/actions/workflows/ci.yml)
+[![ci](https://github.com/hruthik29/mcp-tool-lock/actions/workflows/ci.yml/badge.svg)](https://github.com/hruthik29/mcp-tool-lock/actions/workflows/ci.yml)
 
 Locks the MCP tools you approved, and blocks any that change afterwards.
 
 An AI agent reads a tool's description as instructions. You approve the tool once, but its server
-can rewrite that description at any time, and most people would never know. toolseal keeps a
+can rewrite that description at any time, and most people would never know. This tool keeps a
 lock file of what you approved, and stands between the agent and the server to enforce it.
 
-**[Tamper with a tool in your browser](https://hruthik29.github.io/toolseal/)**
+**[Tamper with a tool in your browser](https://hruthik29.github.io/mcp-tool-lock/)**
 
 ![A changed tool, with the reasons it was blocked](docs/screenshot.png)
 
+## At a glance
+
+| | |
+|---|---|
+| **Problem** | A tool you approved can be given new instructions later, and the agent will follow them |
+| **Approach** | Commit what you approved, and sit between agent and server to block anything else |
+| **Built with** | TypeScript, with no runtime dependencies; speaks MCP over stdio |
+| **Tested on** | 129 versions of 13 popular MCP servers |
+
 ## Use it
 
-Needs Node.js 22 or later. Approve a server's tools, then read and commit `toolseal.lock.json`:
+Needs Node.js 22 or later. Approve a server's tools, then read and commit `mcp-tools.lock.json`:
 
 ```sh
-npx github:hruthik29/toolseal lock --name docs -- npx -y some-mcp-server
+npx github:hruthik29/mcp-tool-lock lock --name docs -- npx -y some-mcp-server
 ```
 
-Run the server through toolseal in your agent's settings:
+Run the server through it in your agent's settings:
 
 ```json
 {
   "mcpServers": {
     "docs": {
       "command": "npx",
-      "args": ["github:hruthik29/toolseal", "run", "--lock", "/path/to/toolseal.lock.json",
+      "args": ["github:hruthik29/mcp-tool-lock", "run", "--lock", "/path/to/mcp-tools.lock.json",
                "--name", "docs", "--", "npx", "-y", "some-mcp-server"]
     }
   }
@@ -37,7 +46,7 @@ Run the server through toolseal in your agent's settings:
 Or check for changes in CI. This exits with 1 if anything changed:
 
 ```sh
-npx github:hruthik29/toolseal check --name docs -- npx -y some-mcp-server
+npx github:hruthik29/mcp-tool-lock check --name docs -- npx -y some-mcp-server
 ```
 
 ## What happens to a changed tool
@@ -53,6 +62,14 @@ treated the same way, and the server never sees the call.
 | **Danger** | Invisible characters (decoded for you), "do not tell the user", paths to keys, a tool that stops being read-only, two tools with one name |
 | **Review** | A new tool, a rewritten description, new or changed inputs |
 | **Note** | A tool or input that was removed |
+
+These two descriptions look the same. The second hides a message in invisible characters:
+
+<img src="docs/invisible-text.png" width="680" alt="Two descriptions that look the same, with the hidden message decoded">
+
+An ordinary edit is held back too, but marked only for review:
+
+<img src="docs/honest-edit.png" width="680" alt="An ordinary edit, blocked for review without a danger label">
 
 ## What real servers look like
 
@@ -84,6 +101,18 @@ So tools change under you all the time, nearly always harmlessly. Each server is
 - It does not inspect tool results, prompts or resources, which can also carry instructions.
 - It supports servers that run as a local command (stdio), not remote HTTP servers.
 - The survey covers well-known servers. It shows few false alarms, not how many attacks get caught.
+
+## Where things are
+
+| Path | What it does |
+|---|---|
+| [`src/guard.ts`](src/guard.ts) | Sits between agent and server, and filters |
+| [`src/compare.ts`](src/compare.ts) | Works out what changed |
+| [`src/scan.ts`](src/scan.ts) | The phrase and invisible-character rules |
+| [`src/server.ts`](src/server.ts) | Starts a server and lists its tools |
+| [`src/cli.ts`](src/cli.ts) | The `lock`, `check` and `run` commands |
+| [`bench/survey.mjs`](bench/survey.mjs) | The survey of real servers |
+| [`site/`](site/) | The browser demo |
 
 ## Development
 

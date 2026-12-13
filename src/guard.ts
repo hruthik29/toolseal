@@ -23,7 +23,7 @@ export class Guard {
       const name = String(message.params?.name);
       if (!this.#approved.has(name) || this.#blocked.has(name)) {
         this.#warn(`refused a call to ${name}`);
-        const error = { code: -32602, message: `toolseal: ${name} is not an approved tool` };
+        const error = { code: -32602, message: `mcp-tool-lock: ${name} is not an approved tool` };
         // A notification has no id and gets no answer.
         const reply = message.id == null ? null : { jsonrpc: "2.0", id: message.id, error };
         return { forward: false, reply };

@@ -1,12 +1,12 @@
 {
-  "name": "toolseal",
+  "name": "mcp-tool-lock",
   "version": "0.1.0",
   "description": "Locks the MCP tools you approved, and blocks any that change afterwards",
   "type": "module",
   "author": "Hruthik Narayan Sarva",
-  "repository": "github:hruthik29/toolseal",
+  "repository": "github:hruthik29/mcp-tool-lock",
   "engines": { "node": ">=22" },
-  "bin": { "toolseal": "dist/cli.js" },
+  "bin": { "mcp-tool-lock": "dist/cli.js" },
   "files": ["dist"],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",

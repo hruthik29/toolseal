@@ -69,7 +69,7 @@ test("ordinary descriptions pass", () => {
     assert.deepEqual(scan(tool({ description })), [], description);
 });
 
-const folder = mkdtempSync(join(tmpdir(), "toolseal-"));
+const folder = mkdtempSync(join(tmpdir(), "mcp-tool-lock-"));
 const server = join(import.meta.dirname, "server.mjs");
 const cli = join(import.meta.dirname, "..", "dist", "cli.js");
 const args = (action: string, mode: string) => [
@@ -87,7 +87,7 @@ test("lock, then check", () => {
   assert.match(changed.stdout, /REVIEW {2}shell is new/, "reads every page of tools");
 });
 
-/** Talk to `toolseal run` as an MCP client would. */
+/** Talk to `mcp-tool-lock run` as an MCP client would. */
 async function session(mode: string, requests: { method: string; params?: object }[]) {
   const child = spawn(process.execPath, args("run", mode), { stdio: ["pipe", "pipe", "ignore"] });
   const lines = createInterface({ input: child.stdout })[Symbol.asyncIterator]();

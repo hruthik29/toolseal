@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: toolseal
+    name: mcp-tool-lock
     runtime: static
     buildCommand: npm ci && npm run site
     staticPublishPath: site
