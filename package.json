@@ -4,7 +4,7 @@
   "description": "Locks the MCP tools you approved, and blocks any that change afterwards",
   "type": "module",
   "author": "Hruthik Narayan Sarva",
-  "repository": "github:hruthik29/mcp-tool-lock",
+  "repository": "github:hruthik29/MCPToolLock",
   "engines": { "node": ">=22" },
   "bin": { "mcp-tool-lock": "dist/cli.js" },
   "files": ["dist"],

@@ -1,6 +1,6 @@
-# mcp-tool-lock
+# MCP Tool Lock
 
-[![ci](https://github.com/hruthik29/mcp-tool-lock/actions/workflows/ci.yml/badge.svg)](https://github.com/hruthik29/mcp-tool-lock/actions/workflows/ci.yml)
+[![ci](https://github.com/hruthik29/MCPToolLock/actions/workflows/ci.yml/badge.svg)](https://github.com/hruthik29/MCPToolLock/actions/workflows/ci.yml)
 
 Locks the MCP tools you approved, and blocks any that change afterwards.
 
@@ -8,7 +8,7 @@ An AI agent reads a tool's description as instructions. You approve the tool onc
 can rewrite that description at any time, and most people would never know. This tool keeps a
 lock file of what you approved, and stands between the agent and the server to enforce it.
 
-**[Tamper with a tool in your browser](https://hruthik29.github.io/mcp-tool-lock/)**
+**[Tamper with a tool in your browser](https://hruthik29.github.io/MCPToolLock/)**
 
 ![A changed tool, with the reasons it was blocked](docs/screenshot.png)
 
@@ -26,7 +26,7 @@ lock file of what you approved, and stands between the agent and the server to e
 Needs Node.js 22 or later. Approve a server's tools, then read and commit `mcp-tools.lock.json`:
 
 ```sh
-npx github:hruthik29/mcp-tool-lock lock --name docs -- npx -y some-mcp-server
+npx github:hruthik29/MCPToolLock lock --name docs -- npx -y some-mcp-server
 ```
 
 Run the server through it in your agent's settings:
@@ -36,7 +36,7 @@ Run the server through it in your agent's settings:
   "mcpServers": {
     "docs": {
       "command": "npx",
-      "args": ["github:hruthik29/mcp-tool-lock", "run", "--lock", "/path/to/mcp-tools.lock.json",
+      "args": ["github:hruthik29/MCPToolLock", "run", "--lock", "/path/to/mcp-tools.lock.json",
                "--name", "docs", "--", "npx", "-y", "some-mcp-server"]
     }
   }
@@ -46,7 +46,7 @@ Run the server through it in your agent's settings:
 Or check for changes in CI. This exits with 1 if anything changed:
 
 ```sh
-npx github:hruthik29/mcp-tool-lock check --name docs -- npx -y some-mcp-server
+npx github:hruthik29/MCPToolLock check --name docs -- npx -y some-mcp-server
 ```
 
 ## What happens to a changed tool

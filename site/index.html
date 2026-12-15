@@ -28,9 +28,9 @@
   <section aria-labelledby="use">
     <h2 id="use">Use it</h2>
     <p>Approve a server's tools once, and commit the file:</p>
-    <pre>npx github:hruthik29/mcp-tool-lock lock --name docs -- npx -y some-mcp-server</pre>
+    <pre>npx github:hruthik29/MCPToolLock lock --name docs -- npx -y some-mcp-server</pre>
     <p>Then put it in front of the server in your agent's settings:</p>
-    <pre>npx github:hruthik29/mcp-tool-lock run --name docs -- npx -y some-mcp-server</pre>
+    <pre>npx github:hruthik29/MCPToolLock run --name docs -- npx -y some-mcp-server</pre>
     <p>The agent only sees tools that match exactly. A changed tool disappears from the list, and calls to it are refused, even in the middle of a session.</p>
   </section>
   <section aria-labelledby="real">
@@ -44,7 +44,7 @@
       <li><strong>It checks what a tool says, not what it does.</strong> The same description can hide different code.</li>
       <li><strong>It doesn't read tool results.</strong> Those can carry instructions too.</li>
     </ul>
-    <p class="links"><a href="https://github.com/hruthik29/mcp-tool-lock">Code on GitHub</a></p>
+    <p class="links"><a href="https://github.com/hruthik29/MCPToolLock">Code on GitHub</a></p>
   </section>
 </main>
 <script src="app.js" type="module"></script>
